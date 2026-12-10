@@ -10,7 +10,7 @@ COPY VERSION /src/VERSION
 COPY web/ ./
 RUN npm run build
 
-FROM golang:1.27.3@sha256:f20d83a83e18dbd2a4714b8ffd4b30b287b6243962dd75608e86abcc63ba4efc AS build
+FROM golang:1.27.5@sha256:6db9523eb7ed8157357b9730693b4f860d7b087b22b3beda68c31f222a90f3c4 AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
@@ -22,7 +22,7 @@ RUN CGO_ENABLED=0 go build -trimpath -o /out/capacity-room ./cmd/capacity-room
 # image. It needs only its own package and promtest, so a build with no cache
 # rebuilds neither the frontend nor the product. `make e2e` builds it;
 # `make image` never does.
-FROM golang:1.27.3@sha256:f20d83a83e18dbd2a4714b8ffd4b30b287b6243962dd75608e86abcc63ba4efc AS fake-prometheus-build
+FROM golang:1.27.5@sha256:6db9523eb7ed8157357b9730693b4f860d7b087b22b3beda68c31f222a90f3c4 AS fake-prometheus-build
 WORKDIR /src
 COPY go.mod go.sum ./
 COPY internal/promtest/ ./internal/promtest/
@@ -33,7 +33,7 @@ RUN CGO_ENABLED=0 go build -trimpath -o /out/fake-prometheus ./cmd/fake-promethe
 # runs unchanged on the Debian and distroless stages below.
 FROM ghcr.io/typst/typst:0.15.1@sha256:032e292249bcd378480cc7c142cfa324b63ef8aadeb88d7e7230320c4c9c422f AS typst
 
-FROM golang:1.27.3@sha256:f20d83a83e18dbd2a4714b8ffd4b30b287b6243962dd75608e86abcc63ba4efc AS test
+FROM golang:1.27.5@sha256:6db9523eb7ed8157357b9730693b4f860d7b087b22b3beda68c31f222a90f3c4 AS test
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends poppler-utils \
     && rm -rf /var/lib/apt/lists/*

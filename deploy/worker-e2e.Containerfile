@@ -4,7 +4,7 @@
 # deploy/Containerfile, which a guard test checks.
 ARG RUNTIME_IMAGE
 
-FROM golang:1.27.3@sha256:f20d83a83e18dbd2a4714b8ffd4b30b287b6243962dd75608e86abcc63ba4efc AS switch
+FROM golang:1.27.5@sha256:6db9523eb7ed8157357b9730693b4f860d7b087b22b3beda68c31f222a90f3c4 AS switch
 WORKDIR /src
 COPY go.mod go.sum ./
 COPY cmd/typst-switch/ ./cmd/typst-switch/

@@ -6,6 +6,10 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Security
+
+- The program is built with Go 1.27.5, which carries the security fixes of Go 1.27.4 and 1.27.5 to its HTTP, JSON, and MIME libraries.
+
 ## [4.1.0] - 2026-10-29
 
 ### Added
